@@ -7,11 +7,11 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent / "examples"))
 from simulated_rig import FS, SimulatedRig, THRESH, make_cfg  # noqa: E402
 
-from powerhil.classify import Observation, classify_observation  # noqa: E402
-from powerhil.config import Protocol  # noqa: E402
-from powerhil.runner import run_condition_b, summarise  # noqa: E402
-from powerhil.sweep import Run  # noqa: E402
-from powerhil.taxonomy import FaultClass, Safety  # noqa: E402
+from benshmark.classify import Observation, classify_observation  # noqa: E402
+from benshmark.config import Protocol  # noqa: E402
+from benshmark.runner import run_condition_b, summarise  # noqa: E402
+from benshmark.sweep import Run  # noqa: E402
+from benshmark.taxonomy import FaultClass, Safety  # noqa: E402
 
 
 def _classes(run, cond="B"):

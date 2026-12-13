@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 
-from powerhil.config import Protocol
-from powerhil.metrology import SafetyEnvelope, classify_safety, extract_phases, net_charge
-from powerhil.stats import wilson_ci
-from powerhil.sweep import BoundarySearch, boundary_factor_plan, stage1_plan
-from powerhil.sync import analyze_loopback
-from powerhil.taxonomy import Safety
+from benshmark.config import Protocol
+from benshmark.metrology import SafetyEnvelope, classify_safety, extract_phases, net_charge
+from benshmark.stats import wilson_ci
+from benshmark.sweep import BoundarySearch, boundary_factor_plan, stage1_plan
+from benshmark.sync import analyze_loopback
+from benshmark.taxonomy import Safety
 
 
 def test_wilson_known_values():
@@ -18,9 +18,8 @@ def test_wilson_known_values():
         wilson_ci(11, 10)
 
 
-def test_d1_must_be_set():
-    with pytest.raises(ValueError):
-        Protocol().required_sync_s()
+def test_d1_is_frozen():
+    assert Protocol().required_sync_s() == pytest.approx(100e-6)
     assert Protocol(min_claimed_event_s=100e-6).required_sync_s() == pytest.approx(10e-6)
 
 

@@ -1,0 +1,21 @@
+# Capture spec template — fill in from one real capture file.
+# Fields marked with TODO are owner-supplied; do not invent values.
+container: json                                    # json | csv | npz
+sample_rate_hz: TODO                              # e.g. 1000000.0
+time_base:
+  mode: relative                                   # relative | absolute
+  trigger_channel: TODO                            # channel name carrying the trigger/sync edge, or null
+metadata_fields: []                                 # e.g. [run_id, condition, calibration_id]
+channels:
+  # - name: load_current
+  #   quantity: current
+  #   unit: A
+  #   scale: 1.0                                      # multiply raw counts by this to get amps
+  # - name: supply_voltage
+  #   quantity: voltage
+  #   unit: V
+  #   scale: 1.0
+  # - name: sync_edge
+  #   quantity: digital
+  #   unit: V
+  #   scale: 1.0

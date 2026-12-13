@@ -2,8 +2,8 @@
 produces say nothing about any real device."""
 import numpy as np
 
-from powerhil.classify import ClassifyConfig, Observation
-from powerhil.sweep import Run
+from benshmark.classify import ClassifyConfig, Observation
+from benshmark.sweep import Run
 
 FS, WIDTH, AMP, GAP = 100_000, 200e-6, 1e-3, 50e-6
 # Invented failure thresholds: the device fails when depth is below this value.
@@ -38,7 +38,7 @@ class SimulatedRig:
 
 
 def make_cfg():
-    from powerhil.metrology import SafetyEnvelope
+    from benshmark.metrology import SafetyEnvelope
     return ClassifyConfig(
         max_latency_s=0.01, ref_phase_width_s=WIDTH, ref_amplitude_a=AMP,
         threshold_a=1e-4, pulse_gap_s=2 * GAP,

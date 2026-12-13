@@ -8,9 +8,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from simulated_rig import SimulatedRig, make_cfg  # noqa: E402
 
-from powerhil.config import Protocol  # noqa: E402
-from powerhil.runner import run_condition_b, summarise  # noqa: E402
-from powerhil.taxonomy import write_csv  # noqa: E402
+from benshmark.config import Protocol  # noqa: E402
+from benshmark.runner import run_condition_b, summarise  # noqa: E402
+from benshmark.taxonomy import write_csv  # noqa: E402
 
 p = Protocol()
 results, outcomes = run_condition_b(SimulatedRig(), p, make_cfg())
